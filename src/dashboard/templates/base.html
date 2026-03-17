@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whale Bot Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bot-bg': '#0f1117',
+                        'bot-card': '#1a1d29',
+                        'bot-border': '#2a2d3a',
+                        'bot-green': '#22c55e',
+                        'bot-red': '#ef4444',
+                        'bot-cyan': '#06b6d4',
+                        'bot-purple': '#a855f7',
+                        'bot-yellow': '#eab308',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="bg-bot-bg text-gray-200 min-h-screen">
+    <!-- Header -->
+    <header class="border-b border-bot-border px-4 sm:px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <h1 class="text-lg sm:text-xl font-bold text-bot-cyan">Polymarket Whale Bot</h1>
+            <span class="text-xs px-2 py-0.5 rounded font-mono
+                {% if mode == 'LIVE' %}bg-red-900/50 text-red-300{% else %}bg-cyan-900/50 text-cyan-300{% endif %}">
+                {{ mode }}
+            </span>
+            <span id="health-badge" class="text-xs px-2 py-0.5 rounded bg-green-900/50 text-green-300">OK</span>
+        </div>
+        <div class="text-xs sm:text-sm text-gray-500">
+            <span id="last-refresh">--</span>
+        </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="border-b border-bot-border px-4 sm:px-6 flex gap-1 overflow-x-auto">
+        <button data-tab="dashboard" class="tab-btn active">Dashboard</button>
+        <button data-tab="markets" class="tab-btn">Markets</button>
+        <button data-tab="signals" class="tab-btn">Signals</button>
+        <button data-tab="trades" class="tab-btn">Trades</button>
+        <button data-tab="settings" class="tab-btn">Settings</button>
+    </nav>
+
+    <!-- Tab Content -->
+    <main class="p-4 sm:p-6 max-w-screen-2xl mx-auto">
+        {% include "partials/dashboard.html" %}
+        {% include "partials/markets.html" %}
+        {% include "partials/signals.html" %}
+        {% include "partials/trades.html" %}
+        {% include "partials/settings.html" %}
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

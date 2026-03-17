@@ -1,0 +1,81 @@
+# ============================================
+# Polymarket + Unusual Whales Bot - Default Config
+# ============================================
+
+bot:
+  dry_run: true
+  log_level: INFO
+  data_dir: ./data
+  db_path: ./data/whale_bot.db
+  tick_interval_seconds: 1.0
+
+polymarket:
+  host: https://clob.polymarket.com
+  chain_id: 137
+  ws_url: wss://ws-subscriptions-clob.polymarket.com/ws/market
+  gamma_api_url: https://gamma-api.polymarket.com
+  signature_type: 2            # 1 = email/Magic, 2 = browser wallet
+  # Credentials loaded from environment:
+  #   WHALE_BOT_POLYMARKET_PRIVATE_KEY
+  #   WHALE_BOT_POLYMARKET_API_KEY
+  #   WHALE_BOT_POLYMARKET_API_SECRET
+  #   WHALE_BOT_POLYMARKET_API_PASSPHRASE
+  #   WHALE_BOT_POLYMARKET_FUNDER_ADDRESS
+  rate_limit_per_second: 10
+  order_timeout_seconds: 30
+
+whales:
+  base_url: https://api.unusualwhales.com
+  # API key loaded from WHALE_BOT_WHALES_API_KEY
+  rate_limit_per_minute: 120
+  cache_ttl_seconds: 60
+  circuit_breaker_threshold: 5
+  circuit_breaker_pause_seconds: 30
+  crypto_tickers:
+    - COIN
+    - MSTR
+    - MARA
+    - RIOT
+    - BITF
+    - CLSK
+    - HUT
+
+strategy:
+  min_edge: 0.02               # Minimum arbitrage edge (2%)
+  max_position_size_usd: 1000.0
+  max_daily_volume: 10000.0
+  enabled_strategies:
+    - arbitrage
+    - spread_capture
+    - signal_trader
+  scan_interval_seconds: 5.0
+  signal_confidence_threshold: 0.6
+  # Spread capture
+  spread_target: 0.03          # Target 3% spread
+  # Calibration
+  calibration_lookback_days: 30
+  longshot_bias_threshold: 0.15
+
+risk:
+  max_drawdown_pct: 0.05       # 5% max drawdown → halt trading
+  kelly_fraction: 0.25         # Quarter-Kelly for conservative sizing
+  vpin_threshold: 0.6          # VPIN above this → halt
+  max_open_positions: 10
+  max_total_exposure_usd: 10000.0
+  var_confidence: 0.95
+  var_horizon_days: 1
+  max_correlation: 0.8         # Max correlation between positions
+  cooldown_after_loss_seconds: 60
+
+execution:
+  vwap_num_slices: 5
+  vwap_interval_seconds: 10
+  price_improvement: 0.01      # Place 1 cent better than best
+  max_retries: 3
+  retry_delay_seconds: 1.0
+  order_timeout_seconds: 30
+
+dashboard:
+  refresh_interval_seconds: 1.0
+  max_trade_log_rows: 50
+  max_signal_rows: 20

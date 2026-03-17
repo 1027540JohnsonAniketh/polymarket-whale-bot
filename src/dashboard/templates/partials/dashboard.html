@@ -1,0 +1,87 @@
+<section id="tab-dashboard" class="tab-content">
+    <!-- PnL Summary Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+            <div class="text-xs text-gray-400 uppercase tracking-wide">Today's PnL</div>
+            <div id="pnl-today" class="text-xl sm:text-2xl font-bold mt-1 text-gray-400">$0.00</div>
+        </div>
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+            <div class="text-xs text-gray-400 uppercase tracking-wide">Total PnL</div>
+            <div id="pnl-total" class="text-xl sm:text-2xl font-bold mt-1 text-gray-400">$0.00</div>
+        </div>
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+            <div class="text-xs text-gray-400 uppercase tracking-wide">Win Rate</div>
+            <div id="pnl-winrate" class="text-xl sm:text-2xl font-bold mt-1 text-gray-400">0%</div>
+        </div>
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+            <div class="text-xs text-gray-400 uppercase tracking-wide">Total Trades</div>
+            <div id="pnl-trades" class="text-xl sm:text-2xl font-bold mt-1 text-gray-400">0</div>
+        </div>
+    </div>
+
+    <!-- Risk + Positions Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+        <!-- Risk Metrics -->
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">Risk Metrics</h3>
+            <div id="risk-metrics">
+                <p class="text-sm text-gray-500">Loading...</p>
+            </div>
+        </div>
+
+        <!-- Open Positions -->
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4 lg:col-span-2">
+            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">Open Positions</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="text-gray-500 border-b border-bot-border text-xs uppercase tracking-wide">
+                            <th class="text-left py-2 pr-4">Market</th>
+                            <th class="text-center px-2">Side</th>
+                            <th class="text-right px-2">Entry</th>
+                            <th class="text-right px-2">Current</th>
+                            <th class="text-right px-2">Size</th>
+                            <th class="text-right pl-2">uPnL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="positions-body">
+                        <tr><td colspan="6" class="text-center py-6 text-gray-500">No open positions</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- PnL Extra + Recent Trades Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- PnL Details -->
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">Performance</h3>
+            <div id="pnl-details">
+                <p class="text-sm text-gray-500">Loading...</p>
+            </div>
+        </div>
+
+        <!-- Recent Trades -->
+        <div class="bg-bot-card rounded-lg border border-bot-border p-4 lg:col-span-2">
+            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">Recent Trades</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="text-gray-500 border-b border-bot-border text-xs uppercase tracking-wide">
+                            <th class="text-left py-2 pr-4">Time</th>
+                            <th class="text-left px-2">Market</th>
+                            <th class="text-center px-2">Side</th>
+                            <th class="text-right px-2">Price</th>
+                            <th class="text-right px-2">Size</th>
+                            <th class="text-right pl-2">PnL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-trades-body">
+                        <tr><td colspan="6" class="text-center py-6 text-gray-500">No trades yet</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

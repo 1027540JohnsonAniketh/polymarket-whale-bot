@@ -1,0 +1,41 @@
+<section id="tab-trades" class="tab-content hidden">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Trade History</h2>
+        <select id="trade-strategy-filter"
+                class="bg-bot-card border border-bot-border rounded px-3 py-1.5 text-sm text-gray-300 focus:outline-none focus:border-bot-cyan">
+            <option value="">All Strategies</option>
+            <option value="arbitrage">Arbitrage</option>
+            <option value="spread_capture">Spread Capture</option>
+            <option value="signal_trader">Signal Trader</option>
+            <option value="calibration">Calibration</option>
+        </select>
+    </div>
+    <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-gray-500 border-b border-bot-border text-xs uppercase tracking-wide">
+                        <th class="text-left py-2 pr-4">Timestamp</th>
+                        <th class="text-left px-2">Market</th>
+                        <th class="text-center px-2">Side</th>
+                        <th class="text-right px-2">Price</th>
+                        <th class="text-right px-2">Size</th>
+                        <th class="text-right px-2">PnL</th>
+                        <th class="text-left pl-4">Strategy</th>
+                    </tr>
+                </thead>
+                <tbody id="trades-body">
+                    <tr><td colspan="7" class="text-center py-6 text-gray-500">No trades yet</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Pagination -->
+        <div id="trades-pagination" class="flex justify-between items-center mt-4 text-sm text-gray-400">
+            <span id="trades-showing">Showing 0 of 0</span>
+            <div class="flex gap-2">
+                <button id="trades-prev" class="px-3 py-1 rounded bg-bot-border hover:bg-gray-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" disabled>Prev</button>
+                <button id="trades-next" class="px-3 py-1 rounded bg-bot-border hover:bg-gray-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors" disabled>Next</button>
+            </div>
+        </div>
+    </div>
+</section>

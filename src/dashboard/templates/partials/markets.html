@@ -1,0 +1,26 @@
+<section id="tab-markets" class="tab-content hidden">
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-semibold">Markets &amp; Orderbook</h2>
+        <span class="text-xs text-gray-500">Latest snapshot per market</span>
+    </div>
+    <div class="bg-bot-card rounded-lg border border-bot-border p-4">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-gray-500 border-b border-bot-border text-xs uppercase tracking-wide">
+                        <th class="text-left py-2 pr-4">Market</th>
+                        <th class="text-right px-2">Best Bid</th>
+                        <th class="text-right px-2">Best Ask</th>
+                        <th class="text-right px-2">Spread</th>
+                        <th class="text-right px-2">Bid Depth</th>
+                        <th class="text-right px-2">Ask Depth</th>
+                        <th class="text-left pl-4">Time</th>
+                    </tr>
+                </thead>
+                <tbody id="markets-body">
+                    <tr><td colspan="7" class="text-center py-6 text-gray-500">No orderbook data. Run the bot to collect snapshots.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

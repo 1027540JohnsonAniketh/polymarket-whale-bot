@@ -1,0 +1,21 @@
+# ============================================
+# Paper Trading (Dry-Run) Config
+# ============================================
+# Inherits from default.yaml, overrides below.
+
+bot:
+  dry_run: true
+  log_level: DEBUG
+  db_path: ./data/whale_bot_paper.db
+
+strategy:
+  max_position_size_usd: 500.0
+  max_daily_volume: 5000.0
+
+risk:
+  max_drawdown_pct: 0.10       # More lenient for paper trading
+  max_open_positions: 20
+  max_total_exposure_usd: 5000.0
+
+execution:
+  vwap_num_slices: 1           # No VWAP splitting in paper mode
